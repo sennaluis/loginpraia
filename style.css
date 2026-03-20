@@ -1,0 +1,261 @@
+/* --- Estilos Gerais --- */
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    font-family: 'Montserrat', sans-serif;
+    color: white;
+    height: 100vh;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    overflow: hidden; /* Impede barras de rolagem */
+    
+    /* Fundo Principal - Substitua 'ocean-background.jpg' pela sua imagem */
+    background: url('img/praia.png') no-repeat center center fixed;
+    background-size: cover;
+}
+
+/* Sobreposição escura para garantir o contraste do texto */
+.overlay {
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    background: rgba(0, 0, 0, 0.4); /* Escurece o fundo */
+    z-index: 1;
+}
+
+/* --- O Contêiner Principal da Interface de Vidro --- */
+.container {
+    position: relative;
+    width: 900px;
+    height: 500px;
+    display: flex;
+    background: rgba(255, 255, 255, 0.05); /* Efeito de vidro */
+    backdrop-filter: blur(10px); /* Desfoque do fundo atrás do vidro */
+    -webkit-backdrop-filter: blur(10px); /* Para navegadores Safari */
+    border-radius: 15px;
+    border: 1px solid rgba(255, 255, 255, 0.2); /* Borda brilhante sutil */
+    box-shadow: 0 8px 32px 0 rgba(31, 38, 135, 0.37); /* Sombra suave */
+    overflow: hidden; /* Mantém tudo dentro do contêiner */
+    z-index: 2; /* Acima da sobreposição */
+}
+
+/* --- Divisor Elétrico Central --- */
+.electric-divider {
+    position: absolute;
+    top: 0;
+    left: 50%;
+    width: 2px;
+    height: 100%;
+    background-color: transparent;
+    z-index: 3;
+    transform: translateX(-50%);
+}
+
+/* O efeito cintilante azul/elétrico */
+.electric-divider::after {
+    content: '';
+    position: absolute;
+    top: -100%; /* Começa acima */
+    left: 0;
+    width: 100%;
+    height: 300%; /* Mais alto que o contêiner */
+    background: linear-gradient(180deg, 
+        rgba(0, 240, 255, 0) 0%, 
+        rgba(0, 240, 255, 0.6) 40%, 
+        rgba(255, 255, 255, 0.9) 50%, 
+        rgba(0, 240, 255, 0.6) 60%, 
+        rgba(0, 240, 255, 0) 100%);
+    box-shadow: 0 0 15px 5px rgba(0, 240, 255, 0.8), 
+                0 0 30px 10px rgba(0, 240, 255, 0.5);
+    animation: electric-glow 5s infinite;
+}
+
+@keyframes electric-glow {
+    0% { transform: translateY(-33.33%); }
+    100% { transform: translateY(33.33%); }
+}
+
+/* --- Lado Esquerdo - Formulário --- */
+.left-content {
+    flex: 1;
+    padding: 60px 50px;
+    display: flex;
+    flex-direction: column;
+    justify-content: flex-start;
+    z-index: 4; /* Acima do divisor se houver sobreposição */
+}
+
+.title-quero {
+    font-size: 1.2rem;
+    color: rgba(255, 255, 255, 0.8);
+    font-weight: 400;
+    margin-bottom: 20px;
+    letter-spacing: 1px;
+}
+
+.title-signup {
+    font-size: 2.2rem;
+    font-weight: 700;
+    margin-bottom: 30px;
+    letter-spacing: 2px;
+    color: #00f0ff;
+}
+
+.signup-form .input-group {
+    position: relative;
+    margin-bottom: 20px;
+}
+
+
+
+.signup-form input[type="email"],
+.signup-form input[type="password"] {
+    width: 100%;
+    padding: 15px 15px 15px 50px; /* Espaço para o ícone */
+    border: 2px solid rgba(255, 255, 255, 0.3);
+    border-radius: 5px;
+    background: transparent;
+    color: white;
+    font-size: 1rem;
+    outline: none;
+    transition: border-color 0.3s;
+}
+
+.signup-form input:focus {
+    border-color: #00f0ff; /* Azul elétrico ao focar */
+}
+
+/* Estilo do checkbox */
+.checkbox-group {
+    display: flex;
+    align-items: center;
+    margin-bottom: 30px;
+}
+
+.checkbox-group input[type="checkbox"] {
+    margin-right: 10px;
+    width: 18px;
+    height: 18px;
+    accent-color: #00f0ff; /* Cor do checkbox ativado */
+}
+
+.checkbox-group label {
+    font-size: 0.9rem;
+    color: rgba(255, 255, 255, 0.7);
+}
+
+/* Botão Sign Up - Brilhante */
+.signup-button {
+    width: 100%;
+    padding: 15px;
+    border: none;
+    border-radius: 5px;
+    background: linear-gradient(45deg, #00f0ff, #00d2ff); /* Gradiente azul */
+    color: #0d47a1; /* Texto escuro para contraste */
+    font-size: 1.1rem;
+    font-weight: 700;
+    cursor: pointer;
+    text-transform: uppercase;
+    letter-spacing: 1px;
+    box-shadow: 0 4px 15px rgba(0, 240, 255, 0.4);
+    transition: transform 0.2s, box-shadow 0.2s, background 0.3s;
+}
+
+.signup-button:hover {
+    box-shadow: 0 6px 20px rgba(0, 240, 255, 0.6);
+    background: linear-gradient(45deg, #00d2ff, #00f0ff); /* Inverto o gradiente */
+}
+
+.signup-button:active {
+    transform: translateY(2px);
+    box-shadow: 0 2px 10px rgba(0, 240, 255, 0.3);
+}
+
+/* Login Social */
+.social-login {
+    display: flex;
+    justify-content: center;
+    margin-top: auto; /* Empurra para o fundo da div */
+    gap: 30px;
+    margin-top: 15px;
+}
+
+.social-login a {
+    text-decoration: none;
+    width: 40px;
+    height: 40px;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    border-radius: 50%;
+    font-size: 1.2rem;
+    color: white;
+    transition: transform 0.3s, box-shadow 0.3s;
+}
+
+/* Cores específicas de cada rede */
+.icon-facebook { background-color: #3b5998; }
+.icon-google { background-color: #db4a39; }
+.icon-twitter { background-color: #1da1f2; }
+
+/* Efeito de hover (brilho) */
+.social-login a:hover {
+    transform: scale(1.1);
+    box-shadow: 0 0 15px rgba(255, 255, 255, 0.5);
+}
+
+.social-login a img {
+    width: 30px;
+    height: 30px;
+    opacity: 0.8;
+    transition: opacity 0.3s, transform 0.3s;
+}
+
+.social-login a:hover img {
+    opacity: 1;
+    transform: scale(1.1);
+}
+
+/* --- Lado Direito - Imagem e Texto Placeholder --- */
+.right-content {
+    flex: 1;
+    padding: 60px 50px;
+    display: flex;
+    flex-direction: column;
+    justify-content: flex-end; /* Texto Lorem no fundo */
+    
+    /* Fundo Específico do Lado Direito - Se quiser misturar com o fundo principal ou ter outro diferente */
+    /* Para replicar a imagem, você usaria uma imagem de mergulhador e recife aqui. */
+    background: url('img/praia.png') no-repeat center center;
+    background-size: cover;
+    
+    border-top-right-radius: 15px; /* Arredonda cantos direitos */
+    border-bottom-right-radius: 15px;
+}
+
+.text-lorem {
+    text-align: right;
+    font-size: 1rem;
+    letter-spacing: 1px;
+    background: rgba(0, 0, 0, 0.4); /* Fundo sutil para o texto ser legível */
+    padding: 10px;
+    border-radius: 5px;
+}
+
+.text-lorem h3 {
+    font-weight: 700;
+    margin-bottom: 5px;
+}
+
+.text-lorem p {
+    font-weight: 400;
+    color: rgba(255, 255, 255, 0.8);
+}
+
